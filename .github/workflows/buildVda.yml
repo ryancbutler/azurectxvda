@@ -2,6 +2,9 @@ name: Build CTX VDA
 
 on: repository_dispatch
 
+permissions:
+  contents: read
+
 jobs:
   build:
 
@@ -12,7 +15,7 @@ jobs:
       options: -u root --privileged
     
     steps:
-    - uses: actions/checkout@v1
+    - uses: actions/checkout@50fbc622fc4ef5163becd7fab6573eac35f8462e # v1
     - name: Run Packer
       run: packer build -color=false -machine-readable ./windows2016vda.json
       env:
